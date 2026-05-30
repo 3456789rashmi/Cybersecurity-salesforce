@@ -1,0 +1,87 @@
+<template>
+    <lightning-card title="Security Operations Center Dashboard" icon-name="utility:shield">
+
+        <!-- KPI Summary Cards -->
+        <div class="slds-grid slds-gutters slds-wrap slds-p-around_medium">
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                <div class="soc-kpi-card soc-kpi-total">
+                    <p class="soc-kpi-label">Total Incidents</p>
+                    <p class="soc-kpi-value">{kpi.totalIncidents}</p>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                <div class="soc-kpi-card soc-kpi-open">
+                    <p class="soc-kpi-label">Open Incidents</p>
+                    <p class="soc-kpi-value">{kpi.openIncidents}</p>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                <div class="soc-kpi-card soc-kpi-critical">
+                    <p class="soc-kpi-label">Critical Active</p>
+                    <p class="soc-kpi-value">{kpi.criticalActive}</p>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                <div class="soc-kpi-card soc-kpi-resolved">
+                    <p class="soc-kpi-label">Resolved Today</p>
+                    <p class="soc-kpi-value">{kpi.resolvedToday}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </template>
+
+        <!-- Error Display -->
+        <template if:true={hasError}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-m-around_medium" role="alert">
+                <span class="slds-assistive-text">Error</span>
+                <lightning-icon icon-name="utility:error" alternative-text="Error" size="small"></lightning-icon>
+                <p class="slds-m-left_small">{errorMessage}</p>
+            </div>
+        </template>
+
+        <!-- Recent Incidents Table -->
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <h2 class="slds-text-heading_small slds-m-bottom_small">Recent Incidents</h2>
+            <lightning-datatable
+                key-field="Id"
+                data={incidents}
+                columns={columns}
+                hide-checkbox-column
+                sorted-by={sortBy}
+                sorted-direction={sortDirection}
+                onsort={handleSort}
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <lightning-button
+                label="New Incident"
+                variant="brand"
+                icon-name="utility:add"
+                onclick={openCreateModal}>
+            </lightning-button>
+            <lightning-button
+                label="Refresh"
+                variant="neutral"
+                icon-name="utility:refresh"
+                onclick={refreshData}
+                class="slds-m-left_small">
+            </lightning-button>
+        </div>
+
+    </lightning-card>
+
+    <!-- Create Incident Modal -->
+    <template if:true={showCreateModal}>
+        <c-create-incident
+            onclose={closeCreateModal}
+            oncreated={handleIncidentCreated}>
+        </c-create-incident>
+    </template>
+</template>

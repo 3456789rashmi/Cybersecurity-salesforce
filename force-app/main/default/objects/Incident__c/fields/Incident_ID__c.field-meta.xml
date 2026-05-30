@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Incident_ID__c</fullName>
+    <type>AutoNumber</type>
+    <label>Incident ID</label>
+    <displayFormat>INC-{00000}</displayFormat>
+    <startingNumber>1</startingNumber>
+</CustomField>

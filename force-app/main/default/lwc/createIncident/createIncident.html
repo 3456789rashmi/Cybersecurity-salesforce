@@ -1,0 +1,97 @@
+<template>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+
+            <!-- Modal Header -->
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        onclick={handleClose} title="Close">
+                    <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                </button>
+                <h2 class="slds-modal__title">Create New Cybersecurity Incident</h2>
+            </header>
+
+            <!-- Modal Body -->
+            <div class="slds-modal__content slds-p-around_medium">
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Creating incident..." size="medium"></lightning-spinner>
+                </template>
+
+                <template if:false={isLoading}>
+                    <!-- AI Severity Preview -->
+                    <template if:true={showSeverityPreview}>
+                        <div class={severityBannerClass}>
+                            <lightning-icon icon-name="utility:shield" size="small" class="slds-m-right_x-small"></lightning-icon>
+                            <strong>AI Predicted Severity: {predictedSeverity}</strong>
+                            <p class="slds-m-top_x-small slds-text-body_small">Based on threat type and source IP analysis</p>
+                        </div>
+                    </template>
+
+                    <lightning-input
+                        label="Incident Name"
+                        value={incidentName}
+                        onchange={handleNameChange}
+                        required
+                        placeholder="e.g., Ransomware Attack on Finance Server">
+                    </lightning-input>
+
+                    <lightning-combobox
+                        label="Threat Type"
+                        value={threatType}
+                        options={threatTypeOptions}
+                        onchange={handleThreatTypeChange}
+                        required
+                        class="slds-m-top_small">
+                    </lightning-combobox>
+
+                    <lightning-input
+                        label="Source IP Address"
+                        value={sourceIP}
+                        onchange={handleSourceIPChange}
+                        placeholder="e.g., 192.168.1.100"
+                        class="slds-m-top_small">
+                    </lightning-input>
+
+                    <lightning-textarea
+                        label="Description"
+                        value={description}
+                        onchange={handleDescriptionChange}
+                        required
+                        max-length="5000"
+                        placeholder="Describe the incident in detail..."
+                        class="slds-m-top_small">
+                    </lightning-textarea>
+
+                    <!-- Recommendations Panel -->
+                    <template if:true={hasRecommendations}>
+                        <div class="slds-box slds-m-top_medium slds-theme_shade">
+                            <h3 class="slds-text-heading_small slds-m-bottom_small">
+                                <lightning-icon icon-name="utility:info" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                AI Recommendations
+                            </h3>
+                            <ul class="slds-list_dotted">
+                                <template for:each={recommendations} for:item="rec">
+                                    <li key={rec} class="slds-text-body_small">{rec}</li>
+                                </template>
+                            </ul>
+                        </div>
+                    </template>
+                </template>
+            </div>
+
+            <!-- Modal Footer -->
+            <footer class="slds-modal__footer">
+                <lightning-button label="Cancel" onclick={handleClose}></lightning-button>
+                <lightning-button
+                    label="Create Incident"
+                    variant="brand"
+                    onclick={handleCreate}
+                    class="slds-m-left_small"
+                    disabled={isCreateDisabled}>
+                </lightning-button>
+            </footer>
+
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

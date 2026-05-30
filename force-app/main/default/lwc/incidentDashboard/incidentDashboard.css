@@ -1,0 +1,34 @@
+.soc-kpi-card {
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    margin-bottom: 0.75rem;
+}
+
+.soc-kpi-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #3e3e3c;
+    margin: 0 0 0.5rem 0;
+}
+
+.soc-kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.soc-kpi-total    { background: #f4f6f9; }
+.soc-kpi-total .soc-kpi-value { color: #032d60; }
+
+.soc-kpi-open     { background: #fff3e0; }
+.soc-kpi-open .soc-kpi-value  { color: #e65c00; }
+
+.soc-kpi-critical { background: #fce4ec; }
+.soc-kpi-critical .soc-kpi-value { color: #c62828; }
+
+.soc-kpi-resolved { background: #e8f5e9; }
+.soc-kpi-resolved .soc-kpi-value { color: #1b5e20; }

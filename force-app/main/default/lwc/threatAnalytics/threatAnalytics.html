@@ -1,0 +1,31 @@
+<template>
+    <lightning-card title="Threat Analytics" icon-name="utility:chart">
+        <div class="slds-p-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading analytics..."></lightning-spinner>
+            </template>
+            <template if:false={isLoading}>
+                <div class="slds-grid slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">Incidents by Severity</h3>
+                        <template for:each={severityData} for:item="item">
+                            <div key={item.label} class="slds-m-bottom_x-small">
+                                <span class="slds-badge">{item.label}</span>
+                                <span class="slds-m-left_small">{item.value}</span>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">Incidents by Status</h3>
+                        <template for:each={statusData} for:item="item">
+                            <div key={item.label} class="slds-m-bottom_x-small">
+                                <span class="slds-badge">{item.label}</span>
+                                <span class="slds-m-left_small">{item.value}</span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

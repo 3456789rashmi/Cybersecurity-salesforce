@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title="Incident List" icon-name="utility:list">
+        <div class="slds-p-around_medium">
+            <lightning-combobox
+                label="Filter by Status"
+                value={selectedStatus}
+                options={statusOptions}
+                onchange={handleStatusFilter}
+                class="slds-m-bottom_small">
+            </lightning-combobox>
+            <lightning-datatable
+                key-field="Id"
+                data={filteredIncidents}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+</template>

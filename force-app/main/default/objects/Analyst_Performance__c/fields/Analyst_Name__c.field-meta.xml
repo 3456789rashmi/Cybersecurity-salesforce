@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Analyst_Name__c</fullName>
+    <type>Lookup</type><label>Analyst Name</label>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Analyst_Performance</relationshipName>
+</CustomField>
